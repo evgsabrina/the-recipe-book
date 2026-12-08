@@ -1,0 +1,19 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "the-recipe-book",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-11-06",
+  "assets": {
+    "html_handling": "none",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api", "/api/*"],
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "the-recipe-book-db",
+      "database_id": "fd352702-de0c-4b61-b358-9aa1a2816741",
+      "migrations_dir": "migrations",
+    },
+  ],
+}

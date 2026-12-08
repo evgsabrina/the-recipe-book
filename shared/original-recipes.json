@@ -1,0 +1,94 @@
+[
+  {
+    "id": "espaguete-alho-oleo",
+    "name": "Espaguete ao alho e óleo",
+    "description": "Simples, rápido e perfeito para uma noite tranquila.",
+    "category": "Massas",
+    "prepTime": 10,
+    "cookTime": 12,
+    "yield": 2,
+    "difficulty": "Fácil",
+    "createdAt": "2026-10-20",
+    "ingredients": [
+      [200, "g", "espaguete"],
+      [4, "dentes", "alho fatiado"],
+      [4, "colheres (sopa)", "azeite de oliva extravirgem"],
+      [0.5, "xícara (chá)", "salsinha picada"],
+      [1, "colher (chá)", "sal"]
+    ],
+    "steps": [
+      ["Ferver a água", "Leve uma panela grande com água e sal ao fogo alto até ferver."],
+      [
+        "Cozinhar a massa",
+        "Cozinhe o espaguete até ficar al dente, seguindo o tempo da embalagem. Reserve uma xícara da água do cozimento."
+      ],
+      [
+        "Dourar o alho",
+        "Aqueça o azeite em fogo baixo, doure o alho sem queimar e junte a massa escorrida, a água reservada e a salsinha."
+      ]
+    ],
+    "tips": [
+      "Guarde um pouco da água do cozimento: o amido ajuda a unir o molho.",
+      "Sirva logo após o preparo; a massa perde textura ao esfriar."
+    ]
+  },
+  {
+    "id": "salada-grao-de-bico",
+    "name": "Salada de grão-de-bico",
+    "description": "Fresca, leve e fácil de levar para o almoço.",
+    "category": "Saladas",
+    "prepTime": 15,
+    "cookTime": 0,
+    "yield": 4,
+    "difficulty": "Fácil",
+    "createdAt": "2026-10-28",
+    "ingredients": [
+      [2, "xícaras (chá)", "grão-de-bico cozido"],
+      [2, "unidades", "tomates médios em cubos"],
+      [0.5, "unidade", "cebola roxa em cubos pequenos"],
+      [3, "colheres (sopa)", "azeite de oliva"],
+      [1, "colher (sopa)", "suco de limão"],
+      [1, "colher (chá)", "sal"]
+    ],
+    "steps": [
+      [
+        "Preparar os ingredientes",
+        "Escorra e enxágue o grão-de-bico. Corte o tomate e a cebola em cubos pequenos."
+      ],
+      ["Misturar", "Junte tudo em uma tigela grande e tempere com sal e suco de limão."],
+      ["Finalizar", "Regue com azeite e deixe descansar 10 minutos antes de servir."]
+    ],
+    "tips": [
+      "Grão-de-bico em conserva bem escorrido funciona tão bem quanto o cozido na hora.",
+      "Guarde em pote fechado na geladeira por até dois dias."
+    ]
+  },
+  {
+    "id": "mousse-maracuja",
+    "name": "Mousse de maracujá",
+    "description": "Cremosa e azedinha, sem ir ao forno.",
+    "category": "Sobremesas",
+    "prepTime": 15,
+    "cookTime": 0,
+    "yield": 4,
+    "difficulty": "Fácil",
+    "createdAt": "2026-11-02",
+    "ingredients": [
+      [1, "lata", "leite condensado"],
+      [1, "caixa", "creme de leite sem soro, bem gelado"],
+      [0.5, "xícara (chá)", "suco de maracujá coado"]
+    ],
+    "steps": [
+      ["Bater o creme", "Bata o creme de leite gelado até formar um creme firme."],
+      [
+        "Misturar",
+        "Junte o leite condensado e o suco de maracujá aos poucos, misturando delicadamente."
+      ],
+      ["Gelar", "Distribua em taças e leve à geladeira por pelo menos 3 horas antes de servir."]
+    ],
+    "tips": [
+      "Creme de leite bem gelado firma mais rápido.",
+      "Guarde coberto na geladeira por até três dias."
+    ]
+  }
+]
