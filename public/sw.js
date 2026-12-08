@@ -1,4 +1,4 @@
-const cacheName = "the-recipe-book-offline-v1";
+const cacheName = "the-recipe-book-offline-v2";
 const offlinePage = "/offline.html";
 
 self.addEventListener("install", (event) => {
@@ -24,6 +24,12 @@ self.addEventListener("fetch", (event) => {
   if (request.method !== "GET" || request.mode !== "navigate" || url.origin !== self.location.origin || !publicPage) return;
 
   // No API, admin page, or navigation response is ever added to Cache Storage.
-  event.respondWith(fetch(request).catch(async () => (await caches.open(cacheName)).match(offlinePage)
-    .then((fallback) => fallback || Response.error())));
+  event.respondWith(fetch(request).catch(async () => {
+    const fallback = await (await caches.open(cacheName)).match(offlinePage);
+    // Recria a resposta: o Pages redireciona /offline.html para /offline, e uma resposta
+    // marcada como redirecionada não pode ser usada numa navegação.
+    return fallback
+      ? new Response(await fallback.blob(), { status: 200, headers: fallback.headers })
+      : Response.error();
+  }));
 });

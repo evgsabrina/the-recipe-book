@@ -2,15 +2,25 @@
 
 Um único aplicativo React + Vite + TypeScript com API em **Cloudflare Workers** e o **D1 original**. A versão publicada no Cloudflare não depende de Figma Make, Pages nem de serviços de banco externos.
 
-## Publicar do GitHub, sem instalar ferramentas
+## Publicar no Cloudflare Pages (endereço atual: the-recipe-book.pages.dev)
 
-1. Envie este repositório ao GitHub. No painel Cloudflare, no **mesmo account que possui o D1 `the-recipe-book-db`**, abra **Workers & Pages → Create → Workers → Connect GitHub** (ou conecte o Git em **Settings → Builds** de um Worker já existente). Selecione este repositório, a branch de produção e o diretório raiz. Configure o Worker com o nome `the-recipe-book`.
-2. Em **Builds**, use `npm run typecheck && npm run build && npm test` como comando de build e `npx wrangler deploy` como comando de deploy, com Node **22**. O repositório ainda não tem arquivo de lock (`pnpm-lock.yaml` ou `package-lock.json`); o Cloudflare instala as dependências a partir do `package.json`. Não habilite deploys de outras branches que apontem para o mesmo D1 de produção.
-3. Em **Settings → Variables and Secrets** do **Worker**, cadastre `ADMIN_PASSWORD` e `AUTH_SECRET` como **Secret**, não como variáveis públicas ou de build. Use os valores do projeto original, se deseja manter a senha e a assinatura da sessão. Um novo `AUTH_SECRET` deve ser aleatório e ter pelo menos 32 caracteres; trocá-lo invalida sessões antigas. Não coloque os segredos no GitHub ou no frontend.
-4. Confira em **Settings → Bindings** que `DB` aponta para `the-recipe-book-db`. O ID vem do `wrangler.toml` original e já está em `wrangler.jsonc`. **Não crie outro banco e não execute migrações remotas** se as tabelas originais já existem. Antes do corte, confirme no console D1 que `recipes` e `site_settings` existem e que o catálogo da nova versão corresponde ao atual. Só então aponte o domínio público para o Worker em **Settings → Domains & Routes**. Preservar o mesmo domínio também preserva os favoritos locais dos visitantes.
-5. Abra `/admin` por HTTPS e confirme o login existente. No domínio de produção, confirme a consulta do catálogo e as permissões. Se o banco falhar, confira as tabelas e o binding; não substitua dados por exemplos nem publique sobre o site atual até concluir a conferência.
+O site continua no **mesmo projeto Pages** `the-recipe-book`, com o mesmo endereço, a mesma senha e o mesmo D1. O Pages serve o app de `dist/client` e a pasta `functions/api/[[route]].ts` repassa as rotas `/api/*` para a API em `worker/index.ts`.
 
-O deploy é feito pelo **Workers Builds** do Cloudflare. Não há migrações de dados no deploy.
+1. No painel Cloudflare, abra **Workers & Pages → the-recipe-book → Settings → Build** e ajuste a configuração de build:
+   - **Framework preset:** None
+   - **Build command:** `npm run typecheck && npm run build`
+   - **Build output directory:** `dist/client`
+   - **Root directory:** vazio
+   - Em **Variables and Secrets**, acrescente a variável `NODE_VERSION` = `22` (Production e Preview).
+2. Confira que continuam lá, em **Production**: os segredos `ADMIN_PASSWORD` e `AUTH_SECRET` e o binding D1 `DB` → `the-recipe-book-db`. Não é preciso recriá-los. **Não crie outro banco e não execute migrações remotas.**
+3. A branch `main` é a de produção. Se um build falhar, o Pages mantém no ar a última versão que funcionou.
+4. Depois do deploy, abra `/admin`, entre com a senha atual e confira as receitas e as fotos.
+
+O repositório ainda não tem arquivo de lock (`pnpm-lock.yaml` ou `package-lock.json`); o Cloudflare instala as dependências a partir do `package.json`.
+
+### Alternativa: Worker
+
+`wrangler.jsonc` também permite publicar como Worker (`npx wrangler deploy`), mas isso cria outro endereço (`*.workers.dev`). Favoritos ficam guardados por endereço, então use essa opção só com um domínio próprio.
 
 ## Dados e permissões
 
