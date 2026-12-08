@@ -9,8 +9,8 @@
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
     "test": "node --test",
-    "db:local": "wrangler d1 migrations apply DB --local",
-    "deploy": "pnpm run build && wrangler deploy",
+    "db:local": "wrangler d1 migrations apply DB --local -c wrangler.worker.jsonc",
+    "deploy": "npm run build && wrangler deploy -c wrangler.worker.jsonc",
     "format": "oxfmt"
   },
   "dependencies": {

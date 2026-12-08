@@ -1,0 +1,12 @@
+# Configuração do Cloudflare Pages (projeto the-recipe-book, endereço the-recipe-book.pages.dev).
+# O Pages publica dist/client e as rotas /api/* passam por functions/api/[[route]].ts.
+# A configuração de Worker (desenvolvimento local e alternativa) fica em wrangler.worker.jsonc.
+name = "the-recipe-book"
+compatibility_date = "2026-11-06"
+pages_build_output_dir = "./dist/client"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "the-recipe-book-db"
+database_id = "fd352702-de0c-4b61-b358-9aa1a2816741"
+migrations_dir = "migrations"

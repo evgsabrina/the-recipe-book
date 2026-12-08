@@ -1,5 +1,7 @@
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
+  // Configuração de Worker: usada por `npm run dev`, pelos testes e por `npm run deploy:worker`.
+  // O site publicado usa o Cloudflare Pages (wrangler.toml).
   "name": "the-recipe-book",
   "main": "worker/index.ts",
   "compatibility_date": "2026-11-06",

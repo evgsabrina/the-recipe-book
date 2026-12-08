@@ -6,12 +6,7 @@ Um único aplicativo React + Vite + TypeScript com API em **Cloudflare Workers**
 
 O site continua no **mesmo projeto Pages** `the-recipe-book`, com o mesmo endereço, a mesma senha e o mesmo D1. O Pages serve o app de `dist/client` e a pasta `functions/api/[[route]].ts` repassa as rotas `/api/*` para a API em `worker/index.ts`.
 
-1. No painel Cloudflare, abra **Workers & Pages → the-recipe-book → Settings → Build** e ajuste a configuração de build:
-   - **Framework preset:** None
-   - **Build command:** `npm run typecheck && npm run build`
-   - **Build output directory:** `dist/client`
-   - **Root directory:** vazio
-   - Em **Variables and Secrets**, acrescente a variável `NODE_VERSION` = `22` (Production e Preview).
+1. O `wrangler.toml` deste repositório é a configuração do Pages: saída `dist/client` e o binding D1 `DB`. No painel (**Workers & Pages → the-recipe-book → Settings → Build**), o build command é `npm run typecheck && npm run build`. Em **Variables and Secrets**, a variável `NODE_VERSION` = `22`.
 2. Confira que continuam lá, em **Production**: os segredos `ADMIN_PASSWORD` e `AUTH_SECRET` e o binding D1 `DB` → `the-recipe-book-db`. Não é preciso recriá-los. **Não crie outro banco e não execute migrações remotas.**
 3. A branch `main` é a de produção. Se um build falhar, o Pages mantém no ar a última versão que funcionou.
 4. Depois do deploy, abra `/admin`, entre com a senha atual e confira as receitas e as fotos.
@@ -20,7 +15,7 @@ O repositório ainda não tem arquivo de lock (`pnpm-lock.yaml` ou `package-lock
 
 ### Alternativa: Worker
 
-`wrangler.jsonc` também permite publicar como Worker (`npx wrangler deploy`), mas isso cria outro endereço (`*.workers.dev`). Favoritos ficam guardados por endereço, então use essa opção só com um domínio próprio.
+`wrangler.worker.jsonc` também permite publicar como Worker (`npm run deploy`), mas isso cria outro endereço (`*.workers.dev`). Favoritos ficam guardados por endereço, então use essa opção só com um domínio próprio.
 
 ## Dados e permissões
 
